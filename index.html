@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMEGAMON HUB - Guía Interactiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        .section-title {
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+        .interactive-node {
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+        }
+        .interactive-node:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+        
+        /* Tooltip Styles */
+        #tooltip {
+            position: fixed; /* Use fixed to avoid issues with scroll */
+            background-color: rgba(31, 41, 55, 0.95); /* bg-gray-800 with opacity */
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 100;
+            pointer-events: none; /* Crucial */
+            max-width: 280px;
+            transform: scale(0.95);
+        }
+        #tooltip.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+        #tooltip-title {
+            font-weight: 700;
+            font-size: 16px;
+            color: #60a5fa; /* text-blue-400 */
+            margin-bottom: 8px;
+            border-bottom: 1px solid #374151; /* border-gray-700 */
+            padding-bottom: 6px;
+        }
+        #tooltip-content ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        #tooltip-content li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 4px;
+        }
+        #tooltip-content li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #34d399; /* text-green-400 */
+        }
+        #tooltip-content .disadvantage li::before {
+            content: '✗';
+            color: #f87171; /* text-red-400 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-6 py-12 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold leading-tight">Guía Interactiva OMEGAMON HUB</h1>
+            <p class="mt-4 text-lg md:text-xl text-blue-100 max-w-3xl mx-auto">Explore visualmente las arquitecturas, clientes y requisitos de monitoreo.</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-16">
+
+        <!-- Explorador Interactivo Section -->
+        <section id="explorador" class="mb-20">
+            <h2 class="text-3xl font-bold text-center mb-12 section-title">Explorador de Conceptos</h2>
+            <div class="grid lg:grid-cols-3 gap-12">
+
+                <!-- Visual Guide: Clientes de Monitoreo -->
+                <article class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-center text-blue-800 mb-6">Clientes: TOM vs TEP</h3>
+                    <svg viewBox="0 0 300 220" class="w-full h-auto">
+                        <!-- Lines -->
+                        <path d="M 150 40 Q 90 90, 70 150" stroke="#d1d5db" stroke-width="2" fill="none"/>
+                        <path d="M 150 40 Q 210 90, 230 150" stroke="#d1d5db" stroke-width="2" fill="none"/>
+                        
+                        <!-- Center Node -->
+                        <g class="interactive-node" data-tooltip-title="Clientes de Monitoreo" data-tooltip-content="Interfaces principales para visualizar y gestionar los datos recolectados por los agentes OMEGAMON.">
+                            <circle cx="150" cy="40" r="35" fill="#1e3a8a"/>
+                            <text x="150" y="44" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Clientes</text>
+                        </g>
+
+                        <!-- TOM Node -->
+                        <g class="interactive-node" data-tooltip-title="OMEGAMON Enhanced 3270 UI (TOM)" data-tooltip-content="<ul class='advantage'><li>✓ Visualización a nivel de plex</li><li>✓ Workspaces personalizables</li><li>✓ Diagnóstico rápido</li></ul><ul class='disadvantage'><li>✗ Sin datos de Data Warehouse</li><li>✗ Configuración limitada</li></ul>">
+                            <circle cx="70" cy="150" r="30" fill="#3b82f6"/>
+                            <text x="70" y="154" text-anchor="middle" fill="white" font-size="12" font-weight="bold">TOM</text>
+                        </g>
+                        
+                        <!-- TEP Node -->
+                        <g class="interactive-node" data-tooltip-title="Tivoli Enterprise Portal (TEP)" data-tooltip-content="<ul class='advantage'><li>✓ GUI personalizable</li><li>✓ Datos históricos (TDW)</li><li>✓ Situaciones avanzadas</li></ul><ul class='disadvantage'><li>✗ Requiere TEPS distribuido</li><li>✗ Puede requerir Java</li></ul>">
+                            <circle cx="230" cy="150" r="30" fill="#3b82f6"/>
+                            <text x="230" y="154" text-anchor="middle" fill="white" font-size="12" font-weight="bold">TEP</text>
+                        </g>
+                    </svg>
+                </article>
+
+                <!-- Visual Guide: Opciones de Hub TEMS -->
+                <article class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-center text-blue-800 mb-6">Opciones de Hub TEMS</h3>
+                    <svg viewBox="0 0 300 220" class="w-full h-auto">
+                        <line x1="150" y1="110" x2="60" y2="110" stroke="#d1d5db" stroke-width="2"/>
+                        <line x1="150" y1="110" x2="150" y2="40" stroke="#d1d5db" stroke-width="2"/>
+                        <line x1="150" y1="110" x2="240" y2="110" stroke="#d1d5db" stroke-width="2"/>
+                        
+                        <g class="interactive-node" data-tooltip-title="Hub TEMS" data-tooltip-content="El 'centro neurálgico' del sistema, consolida datos de los agentes y los distribuye a los clientes.">
+                            <circle cx="150" cy="110" r="35" fill="#1e3a8a"/>
+                            <text x="150" y="114" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Hub TEMS</text>
+                        </g>
+                        <g class="interactive-node" data-tooltip-title="Hub Estático" data-tooltip-content="<b>Ventaja:</b> Configuración sencilla.<br><b>Desventaja:</b> Punto único de fallo, requiere reciclaje para mantenimiento.">
+                            <circle cx="60" cy="110" r="30" fill="#3b82f6"/>
+                            <text x="60" y="114" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Estático</text>
+                        </g>
+                        <g class="interactive-node" data-tooltip-title="Hub de Alta Disponibilidad (HA)" data-tooltip-content="<b>Ventaja:</b> Minimiza interrupciones, mayor resiliencia.<br><b>Desventaja:</b> No puede contener agentes en su RTE.">
+                            <circle cx="150" cy="40" r="30" fill="#3b82f6"/>
+                            <text x="150" y="44" text-anchor="middle" fill="white" font-size="12" font-weight="bold">HA</text>
+                        </g>
+                        <g class="interactive-node" data-tooltip-title="TEMS Remoto" data-tooltip-content="<b>Ventaja:</b> Distribuye la carga de trabajo.<br><b>Desventaja:</b> Añade complejidad en la gestión.">
+                            <circle cx="240" cy="110" r="30" fill="#3b82f6"/>
+                            <text x="240" y="114" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Remoto</text>
+                        </g>
+                    </svg>
+                </article>
+
+                <!-- Visual Guide: Requisitos Clave -->
+                <article class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-center text-blue-800 mb-6">Requisitos Clave</h3>
+                    <svg viewBox="0 0 300 220" class="w-full h-auto">
+                        <path d="M 150 40 Q 90 90, 70 150" stroke="#d1d5db" stroke-width="2" fill="none"/>
+                        <path d="M 150 40 Q 210 90, 230 150" stroke="#d1d5db" stroke-width="2" fill="none"/>
+                        
+                        <g class="interactive-node" data-tooltip-title="Requisitos de Agentes" data-tooltip-content="Componentes obligatorios para habilitar el monitoreo de OMEGAMON for JVM y Db2 PE.">
+                            <circle cx="150" cy="40" r="35" fill="#1e3a8a"/>
+                            <text x="150" y="44" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Requisitos</text>
+                        </g>
+                        <g class="interactive-node" data-tooltip-title="OMEGAMON for JVM" data-tooltip-content="<ul><li>✓ Agente Java</li><li>✓ Agente JVMTI</li><li>✓ Post-configuración</li></ul>">
+                            <circle cx="70" cy="150" r="30" fill="#3b82f6"/>
+                            <text x="70" y="154" text-anchor="middle" fill="white" font-size="12" font-weight="bold">JVM</text>
+                        </g>
+                        <g class="interactive-node" data-tooltip-title="OMEGAMON for Db2 PE" data-tooltip-content="<ul><li>✓ Subsistema OMEGAMON</li><li>✓ OMEGAMON Collector</li><li>✓ Configuración TCP/IP</li></ul>">
+                            <circle cx="230" cy="150" r="30" fill="#3b82f6"/>
+                            <text x="230" y="154" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Db2 PE</text>
+                        </g>
+                    </svg>
+                </article>
+            </div>
+        </section>
+
+        <!-- Diagramas de Arquitectura Section -->
+        <section id="diagramas" class="mb-20">
+            <h2 class="text-3xl font-bold text-center mb-12 section-title">Diagramas de Arquitectura</h2>
+            <div class="grid lg:grid-cols-3 gap-10">
+
+                <!-- Diagrama Hub Estático -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-center text-blue-800 mb-4">Hub Estático en z/OS</h3>
+                    <svg viewBox="0 0 400 300" class="w-full h-auto">
+                        <rect x="10" y="10" width="380" height="280" rx="10" fill="#f9fafb" stroke="#e5e7eb" stroke-width="2"/>
+                        <text x="200" y="35" font-size="14" text-anchor="middle" font-weight="bold" fill="#1e3a8a">Sysplex / LPAR z/OS</text>
+                        <g class="interactive-node" data-tooltip-title="Hub TEMS Estático" data-tooltip-content="El Hub y los agentes coexisten en el mismo RTE. Configuración simple pero sin alta disponibilidad.">
+                            <rect x="125" y="60" width="150" height="50" rx="5" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+                            <text x="200" y="88" font-size="12" text-anchor="middle">Hub TEMS Estático</text>
+                        </g>
+                        <g class="interactive-node" data-tooltip-title="Agentes de Monitoreo" data-tooltip-content="Agentes para JVM, Db2, etc., que recolectan datos y los envían al Hub TEMS.">
+                            <rect x="40" y="180" width="120" height="40" rx="5" fill="#d1fae5"/>
+                            <text x="100" y="205" font-size="12" text-anchor="middle">Agentes</text>
+                        </g>
+                        <g class="interactive-node" data-tooltip-title="Clientes de Monitoreo" data-tooltip-content="Interfaces como TOM y TEP que se conectan al Hub para visualizar los datos de monitoreo.">
+                            <rect x="240" y="180" width="120" height="40" rx="5" fill="#d1fae5"/>
+                            <text x="300" y="205" font-size="12" text-anchor="middle">Clientes</text>
+                        </g>
+                        <defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280" /></marker></defs>
+                        <line x1="100" y1="180" x2="180" y2="110" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow)" />
+                        <line x1="300" y1="180" x2="220" y2="110" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow)" />
+                    </svg>
+                </div>
+
+                <!-- Diagrama Hub HA -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-center text-blue-800 mb-4">Hub de Alta Disponibilidad</h3>
+                     <svg viewBox="0 0 400 300" class="w-full h-auto">
+                        <rect x="10" y="10" width="185" height="200" rx="10" fill="#f9fafb" stroke="#e5e7eb" stroke-width="2"/>
+                        <text x="102" y="30" font-size="12" text-anchor="middle" font-weight="bold" fill="#1e3a8a">LPAR 1 (RTE Hub)</text>
+                        <g class="interactive-node" data-tooltip-title="Hub TEMS (HA)" data-tooltip-content="Configurado para alta disponibilidad. No contiene agentes en su propio RTE.">
+                            <rect x="42" y="80" width="120" height="50" rx="5" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+                            <text x="102" y="108" font-size="12" text-anchor="middle">Hub TEMS (HA)</text>
+                        </g>
+                        <rect x="205" y="10" width="185" height="200" rx="10" fill="#f9fafb" stroke="#e5e7eb" stroke-width="2"/>
+                        <text x="297" y="30" font-size="12" text-anchor="middle" font-weight="bold" fill="#1e3a8a">LPAR 2 (RTE Agentes)</text>
+                        <g class="interactive-node" data-tooltip-title="TEMS Remoto" data-tooltip-content="Recibe datos de los agentes locales y los reenvía al Hub HA.">
+                            <rect x="237" y="60" width="120" height="40" rx="5" fill="#e0e7ff"/>
+                            <text x="297" y="85" font-size="12" text-anchor="middle">TEMS Remoto</text>
+                        </g>
+                        <rect x="237" y="120" width="120" height="40" rx="5" fill="#d1fae5"/>
+                        <text x="297" y="145" font-size="12" text-anchor="middle">Agentes</text>
+                        <rect x="140" y="240" width="120" height="40" rx="5" fill="#d1fae5"/>
+                        <text x="200" y="265" font-size="12" text-anchor="middle">Clientes</text>
+                        <line x1="297" y1="120" x2="297" y2="100" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow)" />
+                        <line x1="237" y1="80" x2="162" y2="105" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow)" />
+                        <line x1="102" y1="130" x2="180" y2="240" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow)" />
+                    </svg>
+                </div>
+
+                <!-- Diagrama Hub Remoto/Híbrido -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-center text-blue-800 mb-4">Topología Híbrida</h3>
+                    <svg viewBox="0 0 400 300" class="w-full h-auto">
+                        <rect x="10" y="10" width="380" height="120" rx="10" fill="#f9fafb" stroke="#e5e7eb" stroke-width="2"/>
+                        <text x="200" y="30" font-size="12" text-anchor="middle" font-weight="bold" fill="#1e3a8a">Plataforma Distribuida</text>
+                        <g class="interactive-node" data-tooltip-title="Hub TEMS (Distribuido)" data-tooltip-content="El Hub principal se ejecuta en una plataforma como Linux para centralizar el monitoreo.">
+                            <rect x="30" y="60" width="100" height="40" rx="5" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+                            <text x="80" y="85" font-size="12" text-anchor="middle">Hub TEMS</text>
+                        </g>
+                        <rect x="150" y="60" width="100" height="40" rx="5" fill="#e0e7ff"/>
+                        <text x="200" y="85" font-size="12" text-anchor="middle">TEPS</text>
+                        <rect x="270" y="60" width="100" height="40" rx="5" fill="#d1fae5"/>
+                        <text x="320" y="85" font-size="12" text-anchor="middle">Cliente TEP</text>
+                        <rect x="10" y="170" width="380" height="120" rx="10" fill="#f9fafb" stroke="#e5e7eb" stroke-width="2"/>
+                        <text x="200" y="190" font-size="12" text-anchor="middle" font-weight="bold" fill="#1e3a8a">Plataforma z/OS</text>
+                        <g class="interactive-node" data-tooltip-title="TEMS Remoto (z/OS)" data-tooltip-content="Se ejecuta en z/OS para recolectar datos localmente y reducir la latencia antes de enviarlos al Hub distribuido.">
+                            <rect x="80" y="220" width="100" height="40" rx="5" fill="#e0e7ff"/>
+                            <text x="130" y="245" font-size="12" text-anchor="middle">TEMS Remoto</text>
+                        </g>
+                        <rect x="220" y="220" width="100" height="40" rx="5" fill="#d1fae5"/>
+                        <text x="270" y="245" font-size="12" text-anchor="middle">Agentes z/OS</text>
+                        <line x1="150" y1="80" x2="130" y2="80" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow)" />
+                        <line x1="270" y1="80" x2="250" y2="80" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow)" />
+                        <line x1="220" y1="240" x2="180" y2="240" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow)" />
+                        <line x1="130" y1="220" x2="80" y2="100" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow)" />
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-20">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p>&copy; 2024 OMEGAMON HUB Scenarios. Guía interactiva para opciones de monitoreo.</p>
+        </div>
+    </footer>
+    
+    <!-- Tooltip Element -->
+    <div id="tooltip">
+        <div id="tooltip-title"></div>
+        <div id="tooltip-content"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tooltip = document.getElementById('tooltip');
+            const tooltipTitle = document.getElementById('tooltip-title');
+            const tooltipContent = document.getElementById('tooltip-content');
+            const interactiveNodes = document.querySelectorAll('.interactive-node');
+
+            interactiveNodes.forEach(node => {
+                node.addEventListener('mouseenter', (event) => {
+                    const title = node.getAttribute('data-tooltip-title');
+                    const content = node.getAttribute('data-tooltip-content');
+                    
+                    if (title || content) {
+                        tooltipTitle.innerHTML = title || '';
+                        tooltipContent.innerHTML = content || '';
+                        tooltip.classList.add('visible');
+                    }
+                });
+
+                node.addEventListener('mousemove', (event) => {
+                    // Position tooltip next to the cursor
+                    let x = event.clientX + 20;
+                    let y = event.clientY + 20;
+
+                    // Prevent tooltip from going off-screen
+                    if (x + tooltip.offsetWidth + 20 > window.innerWidth) {
+                        x = event.clientX - tooltip.offsetWidth - 20;
+                    }
+                    if (y + tooltip.offsetHeight + 20 > window.innerHeight) {
+                        y = event.clientY - tooltip.offsetHeight - 20;
+                    }
+
+                    tooltip.style.left = `${x}px`;
+                    tooltip.style.top = `${y}px`;
+                });
+
+                node.addEventListener('mouseleave', () => {
+                    tooltip.classList.remove('visible');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
